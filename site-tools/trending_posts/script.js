@@ -13,10 +13,7 @@ async function loadTrending() {
   feed.textContent = "Loading...";
   try {
     // Fetch top trending tags (start from empty string, then limit)
-    const tags = await client.database.call("get_trending_tags", [
-      "",
-      TAG_LIMIT,
-    ]);
+    const tags = await client.database.call("get_trending_tags", ["", TAG_LIMIT]);
     feed.textContent = "";
     // For each tag, fetch top posts
     for (const tagEntry of tags) {

@@ -11,12 +11,7 @@
     <h1>Hive Authority Management</h1>
 
     <form id="accountForm">
-      <input
-        type="text"
-        id="accountName"
-        placeholder="Enter Hive Account"
-        required
-      />
+      <input type="text" id="accountName" placeholder="Enter Hive Account" required />
       <button type="submit">View Authorities</button>
     </form>
 
@@ -188,14 +183,12 @@
       }
 
       // Event listener for form submission
-      document
-        .getElementById("accountForm")
-        .addEventListener("submit", (event) => {
-          event.preventDefault();
-          const accountInput = document.getElementById("accountName");
-          currentAccount = accountInput.value.trim();
-          fetchAuthorities(currentAccount);
-        });
+      document.getElementById("accountForm").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const accountInput = document.getElementById("accountName");
+        currentAccount = accountInput.value.trim();
+        fetchAuthorities(currentAccount);
+      });
     </script>
   </body>
 </html>

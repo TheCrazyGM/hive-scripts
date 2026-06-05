@@ -7,10 +7,7 @@ function setStatus(message, isError = false) {
 
 function stakeIt() {
   setStatus(""); // Clear previous status
-  const username = document
-    .getElementById("username")
-    .value.trim()
-    .toLowerCase(); // Usernames are lowercase
+  const username = document.getElementById("username").value.trim().toLowerCase(); // Usernames are lowercase
   const amount = parseFloat(document.getElementById("amount").value); // Keep as number for validation
   const asset = document.getElementById("asset").value.trim();
   const netId = document.getElementById("netId").value.trim();
@@ -34,9 +31,7 @@ function stakeIt() {
   // --- Check for Hive Keychain ---
   if (!window.hive_keychain) {
     setStatus("Hive Keychain extension is not installed or enabled.", true);
-    alert(
-      "Hive Keychain extension is required for this action. Please install or enable it.",
-    );
+    alert("Hive Keychain extension is required for this action. Please install or enable it.");
     return;
   }
   // --- Prepare the Custom JSON Payload ---
@@ -50,13 +45,13 @@ function stakeIt() {
     asset: asset.toLowerCase(),
     net_id: netId,
   });
-  
+
   // Set the appropriate custom JSON ID based on the selected asset
   let customJsonId;
-  if (asset.toLowerCase() === 'hbd') {
-    customJsonId = 'vsc.stake_hbd';
+  if (asset.toLowerCase() === "hbd") {
+    customJsonId = "vsc.stake_hbd";
   } else {
-    customJsonId = 'vsc.consensus_stake'; // Default for HIVE
+    customJsonId = "vsc.consensus_stake"; // Default for HIVE
   }
   console.log("Requesting Custom JSON via Keychain:");
   console.log("ID:", customJsonId);

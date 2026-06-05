@@ -9,3 +9,6 @@ dependencies = [
     "hiveengine",
     "python-dotenv",
 ]
+
+[tool.uv.sources]
+hive-nectar = { git = "https://github.com/srbde/hive-nectar", rev = "main" }

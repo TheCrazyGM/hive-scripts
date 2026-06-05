@@ -97,21 +97,11 @@
       </div>
       <div class="form-group">
         <label for="activeKey">Active Key</label>
-        <input
-          type="password"
-          id="activeKey"
-          placeholder="Private active key"
-        />
+        <input type="password" id="activeKey" placeholder="Private active key" />
       </div>
       <div class="form-group">
         <label for="amount">Amount</label>
-        <input
-          type="number"
-          id="amount"
-          step="0.001"
-          min="0.001"
-          placeholder="e.g., 0.001"
-        />
+        <input type="number" id="amount" step="0.001" min="0.001" placeholder="e.g., 0.001" />
       </div>
       <div class="form-group">
         <label for="asset">Asset</label>
@@ -119,12 +109,7 @@
       </div>
       <div class="form-group">
         <label for="netId">Network ID</label>
-        <input
-          type="text"
-          id="netId"
-          value="vsc-mainnet"
-          placeholder="e.g., vsc-mainnet"
-        />
+        <input type="text" id="netId" value="vsc-mainnet" placeholder="e.g., vsc-mainnet" />
       </div>
       <button onclick="stakeIt()">STAKE it baby!</button>
     </div>
@@ -144,9 +129,7 @@
       function stakeIt() {
         const username = document.getElementById("username").value.trim();
         const activeKey = document.getElementById("activeKey").value.trim();
-        const amount = parseFloat(
-          document.getElementById("amount").value,
-        ).toFixed(3);
+        const amount = parseFloat(document.getElementById("amount").value).toFixed(3);
         const asset = document.getElementById("asset").value.trim();
         const netId = document.getElementById("netId").value.trim();
 
