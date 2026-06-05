@@ -129,17 +129,17 @@
       <button onclick="stakeIt()">STAKE it baby!</button>
     </div>
 
-    <script src="https://unpkg.com/@hiveio/dhive@latest/dist/dhive.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@srbde/pollen@1.0.2/dist/pollen.min.js"></script>
     <script>
-      if (typeof window.dhive === "undefined") {
-        console.error("dhive library not loaded");
+      if (typeof window.pollen === "undefined") {
+        console.error("pollen library not loaded");
         alert(
-          "Error: dhive library failed to load. Please try refreshing the page or check your browser settings.",
+          "Error: pollen library failed to load. Please try refreshing the page or check your browser settings.",
         );
-        throw new Error("dhive not loaded");
+        throw new Error("pollen not loaded");
       }
 
-      const client = new window.dhive.Client("https://api.hive.blog");
+      const client = new window.pollen.Client("https://api.hive.blog");
 
       function stakeIt() {
         const username = document.getElementById("username").value.trim();
@@ -177,7 +177,7 @@
 
         let privateKey;
         try {
-          privateKey = window.dhive.PrivateKey.fromString(activeKey);
+          privateKey = window.pollen.PrivateKey.fromString(activeKey);
         } catch (err) {
           console.error("Private key error:", err);
           alert(

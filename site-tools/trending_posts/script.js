@@ -1,4 +1,4 @@
-const client = new dhive.Client([
+const client = new pollen.Client([
   "https://api.hive.blog",
   "https://api.hivekings.com",
   "https://anyx.io",

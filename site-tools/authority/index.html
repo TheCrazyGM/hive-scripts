@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <title>Hive Authority Management</title>
-    <script src="https://cdn.jsdelivr.net/npm/@hiveio/dhive/dist/dhive.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@srbde/pollen@1.0.2/dist/pollen.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
 
@@ -57,8 +57,8 @@
         });
       }
 
-      // Initialize dhive client
-      const client = new dhive.Client([
+      // Initialize pollen client
+      const client = new pollen.Client([
         "https://api.hive.blog",
         "https://api.hivekings.com",
         "https://api.openhive.network",
