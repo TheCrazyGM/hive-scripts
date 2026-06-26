@@ -5,17 +5,20 @@
 #     "hive-nectar",
 #     "python-dotenv",
 # ]
+#
+# [tool.uv.sources]
+# hive-nectar = { git = "https://github.com/srbde/hive-nectar", rev = "main" }
 # ///
 
 import os
 from typing import Optional, Tuple
 
+from dotenv import load_dotenv
 from nectar import Hive
 from nectar.account import Account
 from nectar.constants import resource_execution_time
 from nectar.rc import RC
 from nectar.wallet import Wallet
-from dotenv import load_dotenv
 
 
 def setup_hive() -> Tuple[Hive, Account]:
@@ -24,15 +27,17 @@ def setup_hive() -> Tuple[Hive, Account]:
     if not wif:
         raise ValueError("No active WIF found in environment")
 
-    hive = Hive(node="https://api.hive.blog", keys=wif)
-    account = Account(
-        Wallet(blockchain_instance=hive).getAccountFromPrivateKey(wif),
-        blockchain_instance=hive,
-    )
+    hive = Hive(keys=wif)
+    wallet = Wallet(blockchain_instance=hive).getAccountFromPrivateKey(wif)
+    if wallet:
+        account = Account(
+            wallet,
+            blockchain_instance=hive,
+        )
     return hive, account
 
 
-def check_claimable_accounts() -> None:
+def check_claimable_accounts() -> int:
     """Check how many accounts can be claimed with current RC."""
     try:
         hive, account = setup_hive()
@@ -55,9 +60,11 @@ def check_claimable_accounts() -> None:
         print(f"Current RC mana: {current_mana:,}")
         print(f"Cost per account: {claim_cost:,}")
         print(f"You can claim approximately {can_claim:,} accounts")
+        return can_claim
 
     except Exception as e:
         print(f"Error checking claimable accounts: {e}")
+        return 0
 
 
 def claim_account() -> Optional[dict]:
@@ -85,13 +92,16 @@ def claim_account() -> Optional[dict]:
 
 
 def main() -> None:
-    """Check claimable accounts and optionally claim one."""
+    """Check claimable accounts and automatically claim if balance is good."""
     load_dotenv()
 
-    check_claimable_accounts()
+    can_claim = check_claimable_accounts()
 
-    if input("\nWould you like to claim an account? (y/N): ").lower() == "y":
+    if can_claim >= 1:
+        print("\nBalance is good. Automatically claiming an account...")
         claim_account()
+    else:
+        print("\nBalance is not sufficient to claim an account.")
 
 
 if __name__ == "__main__":
